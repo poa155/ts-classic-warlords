@@ -815,6 +815,301 @@
     max-width: 600px;
     margin: 40px auto;
   }
+  /* Desktop-transparent wrappers for responsive controls */
+  .search-row, .filters-collapsible {
+    display: contents;
+  }
+  .mobile-filter-toggle {
+    display: none;
+  }
+
+  /* Skill Detail Modal (Tap-friendly for Mobile & Desktop) */
+  .skill-col:not(.empty), .skill-compare-cell:not(.empty) {
+    cursor: pointer;
+  }
+  .skill-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 3000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .skill-modal-backdrop.open {
+    display: flex;
+  }
+  .skill-modal-card {
+    background: #ffffff;
+    border-radius: 12px;
+    max-width: 420px;
+    width: 100%;
+    padding: 16px 18px;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+    border: 1px solid #e2e8f0;
+  }
+  .skill-modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+  .skill-modal-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1e3a8a;
+  }
+  .skill-modal-close {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .skill-modal-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .skill-modal-desc {
+    font-size: 13.5px;
+    color: #334155;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    line-height: 1.5;
+  }
+
+  /* Mobile Responsive Layout (keeps PC Full HD 100% untouched) */
+  @media (max-width: 768px) {
+    body {
+      padding: 0 10px 40px;
+    }
+    .sticky-top-container {
+      padding: 8px 10px 8px;
+      margin: 0 -10px 10px -10px;
+    }
+    header {
+      margin-bottom: 6px;
+      gap: 4px;
+    }
+    .title-group h1 {
+      font-size: 16px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .badge-live {
+      font-size: 10px;
+      padding: 2px 6px;
+    }
+    .header-info-box {
+      align-items: flex-start;
+      text-align: left;
+    }
+    .header-date {
+      font-size: 10.5px;
+      padding: 1px 6px;
+    }
+    .header-disclaimer {
+      display: none;
+    }
+    .view-tabs {
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      gap: 6px;
+    }
+    .tab-btn {
+      flex: 1;
+      justify-content: center;
+      padding: 6px 8px;
+      font-size: 12.5px;
+      gap: 5px;
+    }
+    .controls {
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .search-row {
+      display: flex;
+      gap: 6px;
+      width: 100%;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 12px;
+      font-size: 13.5px;
+    }
+    .mobile-filter-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 12px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .mobile-filter-toggle.active {
+      background: #eff6ff;
+      border-color: #2563eb;
+      color: #2563eb;
+    }
+    .filters-collapsible {
+      display: none;
+      width: 100%;
+    }
+    .filters-collapsible.open {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .filters-collapsible .select-box {
+      width: 100%;
+      padding: 7px 8px;
+      font-size: 12.5px;
+    }
+    .filters-collapsible .elem-filters {
+      grid-column: 1 / -1;
+      gap: 5px;
+    }
+    .filters-collapsible .filter-btn {
+      padding: 5px 9px;
+      font-size: 12px;
+    }
+    .stats-bar {
+      margin-bottom: 0;
+      font-size: 12px;
+    }
+
+    /* Mobile Gallery Grid & Card */
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .card {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 10px;
+      padding: 10px;
+    }
+    .sprite-container {
+      width: 92px;
+      height: 104px;
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .info {
+      display: contents;
+    }
+    .info-top {
+      grid-column: 2;
+      grid-row: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .info-header {
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+    .warrior-name {
+      font-size: 15px;
+      white-space: normal;
+      line-height: 1.35;
+    }
+    .warrior-legacy-sub {
+      font-size: 12.5px;
+    }
+    .btn-compare {
+      padding: 4px 8px;
+      font-size: 11px;
+    }
+    .badges-row {
+      margin-bottom: 0;
+      gap: 4px;
+    }
+    .stat-grid {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      margin-bottom: 0;
+      padding: 6px 2px;
+    }
+    .stat-lbl {
+      font-size: 10px;
+    }
+    .stat-val {
+      font-size: 13px;
+    }
+    .skills-box {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      margin-top: 0;
+      padding-top: 0;
+    }
+    .skills-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    .skill-col {
+      padding: 6px 8px;
+      min-height: 46px;
+    }
+
+    /* Mobile Compare Table */
+    .compare-header {
+      padding: 8px 10px;
+    }
+    .compare-title {
+      font-size: 14px;
+    }
+    .compare-table-wrapper {
+      max-height: calc(100vh - 140px);
+      -webkit-overflow-scrolling: touch;
+    }
+    .compare-table {
+      min-width: 0;
+    }
+    .compare-table .col-sticky {
+      min-width: 82px;
+      width: 82px;
+      font-size: 11px;
+      padding: 6px 6px;
+    }
+    .warrior-col-th {
+      min-width: 148px;
+      width: 148px;
+      padding: 8px 4px 6px;
+    }
+    .compare-sprite-box {
+      width: 92px;
+      height: 96px;
+    }
+    .compare-warrior-name {
+      font-size: 13.5px;
+    }
+    .compare-warrior-id {
+      font-size: 11px;
+    }
+    .btn-move-col, .btn-remove-col {
+      width: 24px;
+      height: 24px;
+    }
+  }
 </style>
 </head>
 <body>
@@ -841,9 +1136,13 @@
 
   <!-- Gallery Controls & List -->
   <div id="controls-section" class="controls">
-    <input type="text" id="search" class="search-box" placeholder="🔍 ค้นหาขุนพลตามชื่อ, ID หรือชื่อสกิล (เช่น จูล่ง, 12027, มังกรเขียว)...">
-    
-    <select id="faction-select" class="select-box" onchange="render()">
+    <div class="search-row">
+      <input type="text" id="search" class="search-box" placeholder="🔍 ค้นหาขุนพลตามชื่อ, ID หรือชื่อสกิล (เช่น จูล่ง, 12027, มังกรเขียว)...">
+      <button id="mobile-filter-toggle" class="mobile-filter-toggle" onclick="toggleMobileFilters()">🎛️ ตัวกรอง</button>
+    </div>
+
+    <div id="filters-collapsible" class="filters-collapsible">
+      <select id="faction-select" class="select-box" onchange="render()">
       <option value="ALL">กลุ่มทั้งหมด</option>
       <option value="วุย">วุย</option>
       <option value="จ๊ก">จ๊ก</option>
@@ -881,6 +1180,7 @@
       <button class="filter-btn" onclick="filterElem('มืด')" style="border-left:4px solid #9333ea;">มืด</button>
       <button class="filter-btn" onclick="filterElem('ไร้ธาตุ')" style="border-left:4px solid #94a3b8;">ไร้ธาตุ</button>
     </div>
+    </div>
   </div>
 
   <div id="stats-bar-section" class="stats-bar">
@@ -896,10 +1196,23 @@
 <!-- Comparison View Container -->
 <div id="compare-view" style="display:none;"></div>
 
+<!-- Skill Detail Modal -->
+<div id="skill-modal" class="skill-modal-backdrop" onclick="if(event.target===this) closeSkillModal()">
+  <div class="skill-modal-card">
+    <div class="skill-modal-head">
+      <div id="skill-modal-title" class="skill-modal-title"></div>
+      <button class="skill-modal-close" onclick="closeSkillModal()" aria-label="ปิด">✕</button>
+    </div>
+    <div id="skill-modal-tags" class="skill-modal-tags"></div>
+    <div id="skill-modal-desc" class="skill-modal-desc"></div>
+  </div>
+</div>
+
 
 
 <script>
 let allWarriors = [];
+let SKILLS_BY_ID = {};
 let currentElem = 'ALL';
 let displayLimit = 60;
 let currentView = 'gallery'; // 'gallery' | 'compare'
@@ -1135,10 +1448,45 @@ async function init() {
       console.error('Failed to load warriors.json, no fallback found:', e);
     }
   }
+  SKILLS_BY_ID = {};
+  allWarriors.forEach(w => {
+    (w.skills || []).forEach(s => {
+      if (s && s.id != null) SKILLS_BY_ID[s.id] = s;
+    });
+  });
   const totalCountEl = document.getElementById('total-warriors-count');
   if (totalCountEl) totalCountEl.innerText = allWarriors.length.toLocaleString();
   updateCompareBadges();
   render();
+}
+
+function toggleMobileFilters() {
+  const el = document.getElementById('filters-collapsible');
+  const btn = document.getElementById('mobile-filter-toggle');
+  if (!el || !btn) return;
+  const isOpen = el.classList.toggle('open');
+  btn.classList.toggle('active', isOpen);
+}
+
+function showSkillModal(sid) {
+  const s = SKILLS_BY_ID[sid];
+  if (!s) return;
+  document.getElementById('skill-modal-title').textContent = `${s.name} (#${s.id})`;
+  const tags = [
+    `<span class="sp-pill" style="font-size:11.5px; padding:3px 8px;">SP : ${s.sp}</span>`,
+    `<span class="tag-target" style="font-size:11.5px; padding:3px 8px;">เป้าหมาย: ${s.target}</span>`,
+    `<span class="${s.combo === 'ได้' ? 'tag-combo' : 'tag-target'}" style="font-size:11.5px; padding:3px 8px;">คอมโบ: ${s.combo}</span>`
+  ];
+  if (s.effect && !s.effect.includes('ไม่มี')) {
+    tags.push(`<span class="tag-effect" style="font-size:11.5px; padding:3px 8px; max-width:none;">${s.effect}</span>`);
+  }
+  document.getElementById('skill-modal-tags').innerHTML = tags.join('');
+  document.getElementById('skill-modal-desc').textContent = s.desc || 'ไม่มีคำอธิบาย';
+  document.getElementById('skill-modal').classList.add('open');
+}
+
+function closeSkillModal() {
+  document.getElementById('skill-modal').classList.remove('open');
 }
 
 function filterElem(elem) {
@@ -1244,7 +1592,7 @@ function render() {
           <img src="sprites/${w.id}.png" onload="fitCompareSprite(this)" loading="lazy" alt="${w.name}">
         </div>
         <div class="info">
-          <div>
+          <div class="info-top">
             <div class="info-header">
               <div class="header-left">
                 <span class="warrior-name" title="${w.name}">${formatWarriorName(w.name)}</span>
@@ -1261,16 +1609,16 @@ function render() {
               <span class="badge" style="background:${facStyle.bg}; color:${facStyle.text}; border:1px solid ${facStyle.border};">${w.faction}</span>
               <span style="font-size:12px; font-weight:700; color:#d97706; margin-left:auto;">Lv.${w.level}</span>
             </div>
+          </div>
             
-            <!-- Status Grid: 6 Columns Single Row -->
-            <div class="stat-grid">
-              <div class="stat-col"><span class="stat-lbl">ปัญญา</span><span class="stat-val int-val">${w.int}</span></div>
-              <div class="stat-col"><span class="stat-lbl">โจมตี</span><span class="stat-val atk-val">${w.atk}</span></div>
-              <div class="stat-col"><span class="stat-lbl">ป้องกัน</span><span class="stat-val def-val">${w.def}</span></div>
-              <div class="stat-col"><span class="stat-lbl">HP</span><span class="stat-val hp-val">${w.hp}</span></div>
-              <div class="stat-col"><span class="stat-lbl">SP</span><span class="stat-val sp-val">${w.sp}</span></div>
-              <div class="stat-col"><span class="stat-lbl">ว่องไว</span><span class="stat-val agi-val">${w.agi}</span></div>
-            </div>
+          <!-- Status Grid: 6 Columns Single Row -->
+          <div class="stat-grid">
+            <div class="stat-col"><span class="stat-lbl">ปัญญา</span><span class="stat-val int-val">${w.int}</span></div>
+            <div class="stat-col"><span class="stat-lbl">โจมตี</span><span class="stat-val atk-val">${w.atk}</span></div>
+            <div class="stat-col"><span class="stat-lbl">ป้องกัน</span><span class="stat-val def-val">${w.def}</span></div>
+            <div class="stat-col"><span class="stat-lbl">HP</span><span class="stat-val hp-val">${w.hp}</span></div>
+            <div class="stat-col"><span class="stat-lbl">SP</span><span class="stat-val sp-val">${w.sp}</span></div>
+            <div class="stat-col"><span class="stat-lbl">ว่องไว</span><span class="stat-val agi-val">${w.agi}</span></div>
           </div>
           
           <!-- Skills Box: 4 Columns -->
@@ -1284,7 +1632,7 @@ function render() {
                 const targetNum = getTargetNum(s.target);
                 const hasEffect = s.effect && !s.effect.includes('ไม่มี');
                 return `
-                  <div class="skill-col" title="${s.name}&#10;• SP: ${s.sp}&#10;• เป้าหมาย: ${s.target}&#10;• คอมโบ: ${s.combo}&#10;• Effect: ${s.effect}&#10;• รายละเอียด: ${s.desc}">
+                  <div class="skill-col" onclick="showSkillModal(${s.id})" title="${s.name}&#10;• SP: ${s.sp}&#10;• เป้าหมาย: ${s.target}&#10;• คอมโบ: ${s.combo}&#10;• Effect: ${s.effect}&#10;• รายละเอียด: ${s.desc}">
                     <div class="skill-line1" title="${s.name}">
                       <span class="skill-name">${s.name}</span>
                       <span class="sp-pill">SP : ${s.sp}</span>
@@ -1307,7 +1655,8 @@ function render() {
 
 function fitCompareSprite(img) {
   if (img && img.naturalWidth > 0) {
-    img.style.width = Math.round(img.naturalWidth * 0.65) + 'px';
+    const factor = window.innerWidth <= 768 ? 0.5 : 0.65;
+    img.style.width = Math.round(img.naturalWidth * factor) + 'px';
     img.style.height = 'auto';
   }
 }
@@ -1467,7 +1816,7 @@ function renderCompareView() {
                   const targetNum = getTargetNum(s.target);
                   const hasEffect = s.effect && !s.effect.includes('ไม่มี');
                   return `
-                    <td class="skill-compare-cell" title="${s.name}&#10;• SP: ${s.sp}&#10;• เป้าหมาย: ${s.target}&#10;• คอมโบ: ${s.combo}&#10;• Effect: ${s.effect}&#10;• รายละเอียด: ${s.desc}">
+                    <td class="skill-compare-cell" onclick="showSkillModal(${s.id})" title="${s.name}&#10;• SP: ${s.sp}&#10;• เป้าหมาย: ${s.target}&#10;• คอมโบ: ${s.combo}&#10;• Effect: ${s.effect}&#10;• รายละเอียด: ${s.desc}">
                       <div class="skill-compare-name">${s.name}</div>
                       <div class="skill-compare-tags">
                         <span class="sp-pill">SP : ${s.sp}</span>
