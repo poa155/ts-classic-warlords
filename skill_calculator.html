@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>TS Online Classic - เครื่องคำนวณสกิล (Skill Tree Calculator)</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/ts_shared_shell.css">
+  <link rel="stylesheet" href="css/ts_skill_tree.css">
+</head>
+<body>
+
+  <!-- Unified Sticky Top Header & Navigation (100% Identical to index.html) -->
+  <div class="sticky-top-container">
+    <header class="site-header">
+      <div class="title-group">
+        <h1>TS Online Classic</h1>
+      </div>
+      <div class="header-info-box">
+        <div class="header-date">📅 ข้อมูลไฟล์เกมล่าสุด: 1 ธ.ค. 2026</div>
+        <div class="header-disclaimer">⚠️ ข้อมูลจากระบบ อาจเป็นขุนพลที่ยังไม่เปิดให้ใช้ในปัจจุบัน และอาจมีการปรับเปลี่ยนในอนาคต</div>
+      </div>
+    </header>
+
+    <nav class="view-tabs" aria-label="เมนูหลัก">
+      <a href="index.html" class="tab-btn">
+        ⚔️ คลังขุนพล
+      </a>
+      <a href="index.html#compare" class="tab-btn">
+        ⚖️ เปรียบเทียบขุนพล
+      </a>
+      <span class="tab-btn active" aria-current="page">
+        🎯 คำนวณสกิล
+      </span>
+    </nav>
+  </div>
+
+  <div class="ts-app-container">
+
+    <!-- Stats & Budget Console -->
+    <section class="stats-console" aria-label="แผงควบคุมสเตตัสและแต้มสกิล">
+      
+      <!-- Row 1: Character Element & Reborn Tier Selection -->
+      <div class="elem-select-row">
+        <div class="elem-select-label">
+          <span>ธาตุตัวละครหลัก:</span>
+        </div>
+        <div class="elem-buttons-group">
+          <button type="button" class="btn-elem active" data-elem="earth" id="elemEarth">
+            <img src="assets/skills/ui/badge_earth.png" alt="ดิน" width="20" height="20">
+            <span>ธาตุดิน</span>
+          </button>
+          <button type="button" class="btn-elem" data-elem="water" id="elemWater">
+            <img src="assets/skills/ui/badge_water.png" alt="น้ำ" width="20" height="20">
+            <span>ธาตุน้ำ</span>
+          </button>
+          <button type="button" class="btn-elem" data-elem="fire" id="elemFire">
+            <img src="assets/skills/ui/badge_fire.png" alt="ไฟ" width="20" height="20">
+            <span>ธาตุไฟ</span>
+          </button>
+          <button type="button" class="btn-elem" data-elem="wind" id="elemWind">
+            <img src="assets/skills/ui/badge_wind.png" alt="ลม" width="20" height="20">
+            <span>ธาตุลม</span>
+          </button>
+        </div>
+
+        <div class="reborn-tier-group" aria-label="สถานะการจุติ (คำนวณจากเลเวลอัตโนมัติ)">
+          <span class="elem-select-label" style="margin-left: 8px;">สถานะ:</span>
+          <span id="rebornStatusBadge" class="btn-rb-tier active" style="cursor: default;">ยังไม่จุติ</span>
+        </div>
+      </div>
+
+      <!-- Row 2: Character Inputs & Budget HUD -->
+      <div class="console-body-row">
+        <div class="character-inputs-grid">
+          <div class="input-card">
+            <label for="inputLevel">เลเวลปัจจุบัน</label>
+            <input type="number" id="inputLevel" min="1" max="200" value="180" step="1">
+          </div>
+          <div class="input-card">
+            <label for="inputRb1" title="ขั้นต่ำ 120 เพื่อเปิดจุติ 1 (ใส่ 0 = ยังไม่จุติ)">เลเวลก่อนจุติ 1 (≥120)</label>
+            <input type="number" id="inputRb1" min="0" max="200" value="0" step="1" placeholder="0 หรือ 120-200">
+          </div>
+          <div class="input-card">
+            <label for="inputRb2" title="ขั้นต่ำ 120 เพื่อเปิดจุติ 2 (จะปรับเลเวลก่อนจุติ 1 เป็น ≥120 อัตโนมัติ)">เลเวลก่อนจุติ 2 (≥120)</label>
+            <input type="number" id="inputRb2" min="0" max="200" value="0" step="1" placeholder="0 หรือ 120-200">
+          </div>
+          <div class="input-card">
+            <label for="inputQuest" id="labelQuestPoints" title="ยังไม่จุติสูงสุด 8 (ยักษ์ 7 + ตั๋งโต๊ะ 1) | จุติ 1-2 สูงสุด 1 (ตั๋งโต๊ะ)">แต้มเควส (0-8)</label>
+            <input type="number" id="inputQuest" min="0" max="8" value="0" step="1">
+          </div>
+          <div class="input-card">
+            <label for="inputSkillMedicine" style="display:flex;align-items:center;gap:4px;" title="ยาทักษะ +1 แต้มสกิล (สูงสุด 10)">
+              <img src="assets/skills/ui/item_46395.png" alt="ยาทักษะ" width="20" height="20">
+              <span>ยาทักษะ (0-10)</span>
+            </label>
+            <input type="number" id="inputSkillMedicine" min="0" max="10" value="0" step="1">
+          </div>
+          <div class="input-card">
+            <label for="inputBluePearls" style="display:flex;align-items:center;gap:4px;" title="ไข่มุกฟ้า +1 แต้มสกิลต่อเม็ด (สูงสุด 12 เม็ด)">
+              <img src="assets/skills/ui/item_30085.png" alt="ไข่มุกฟ้า" width="20" height="20">
+              <span>ไข่มุกฟ้า (0-12)</span>
+            </label>
+            <input type="number" id="inputBluePearls" min="0" max="12" value="0" step="1">
+          </div>
+        </div>
+
+        <!-- Prominent Budget Display -->
+        <div class="hud-budget-cluster">
+          <div class="hud-box hud-total" id="hudTotalBox">
+            <span class="hud-label">แต้มสกิลทั้งหมด</span>
+            <span class="hud-value" id="hudTotalPoints">179</span>
+            <span class="reborn-bonus-note" id="rebornBonusText">(โบนัสจุติ: 0)</span>
+          </div>
+          <div class="hud-box hud-used" id="hudUsedBox">
+            <span class="hud-label">แต้มที่ใช้ไป</span>
+            <span class="hud-value" id="hudPointsUsed">0</span>
+            <span class="reborn-bonus-note" id="hudRb2SlotCount">ช่องจุติ 2: 0/0</span>
+          </div>
+          <div class="hud-box hud-remaining positive" id="hudRemainingBox">
+            <span class="hud-label">แต้มคงเหลือ</span>
+            <span class="hud-value" id="hudRemainingPoints">179</span>
+            <span class="reborn-bonus-note" id="hudReqLevelText">ต้องใช้ Lv.1</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 3: Quick Action Toolbar -->
+      <div class="console-toolbar">
+        <div class="toolbar-group">
+          <button id="btnResetTab" class="ts-btn" title="รีเซ็ตสกิลทั้งหมดในแท็บปัจจุบัน">
+            <span>↺ รีเซ็ตหน้านี้</span>
+          </button>
+          <button id="btnResetAll" class="ts-btn btn-danger" title="รีเซ็ตสกิลทั้งหมดในบิลด์">
+            <span>🗑️ รีเซ็ตทั้งหมด</span>
+          </button>
+        </div>
+
+        <div class="toolbar-group">
+          <button id="btnShareUrl" class="ts-btn btn-gold" title="คัดลอกลิงก์เพื่อแชร์บิลด์นี้">
+            <span>🔗 แชร์ลิงก์บิลด์</span>
+          </button>
+          <button id="btnToggleSummary" class="ts-btn" title="เปิดหน้าต่างสรุปบิลด์และช่องเซฟ">
+            <span>📋 สรุปบิลด์ & บันทึก</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Authentic In-Game Skill Window (Left Vertical Tabs + Right Parchment Canvas) -->
+    <section class="game-skill-window" aria-label="หน้าต่างสกิลตัวเกม">
+      <div class="game-window-body">
+        <!-- Left Vertical Tabs Sidebar (Authentic Game Layout) -->
+        <nav class="nav-tabs-sidebar" aria-label="แถบเลือกสายสกิล">
+          <div class="nav-tabs-bar vertical" role="tablist">
+            <button type="button" class="nav-tab active" data-tab="earth" id="tabEarth" role="tab" aria-selected="true">
+              <span class="tab-label">ดิน</span>
+              <span class="tab-badge" id="badgePointsEarth">0</span>
+            </button>
+            <button type="button" class="nav-tab" data-tab="water" id="tabWater" role="tab" aria-selected="false">
+              <span class="tab-label">น้ำ</span>
+              <span class="tab-badge" id="badgePointsWater">0</span>
+            </button>
+            <button type="button" class="nav-tab" data-tab="fire" id="tabFire" role="tab" aria-selected="false">
+              <span class="tab-label">ไฟ</span>
+              <span class="tab-badge" id="badgePointsFire">0</span>
+            </button>
+            <button type="button" class="nav-tab" data-tab="wind" id="tabWind" role="tab" aria-selected="false">
+              <span class="tab-label">ลม</span>
+              <span class="tab-badge" id="badgePointsWind">0</span>
+            </button>
+            <button type="button" class="nav-tab" data-tab="reborn1" id="tabReborn1" role="tab" aria-selected="false">
+              <span class="tab-label">จุติ 1</span>
+              <span class="tab-badge" id="badgePointsRb1">0</span>
+            </button>
+            <button type="button" class="nav-tab" data-tab="reborn2" id="tabReborn2" role="tab" aria-selected="false">
+              <span class="tab-label">จุติ 2</span>
+              <span class="tab-badge" id="badgePointsRb2">0</span>
+            </button>
+          </div>
+        </nav>
+
+        <!-- Right Content: Sub-Tier Header + Skill Tree Canvas + Smart Control Bar -->
+        <main class="tree-canvas-wrapper game-window-main">
+          <!-- Sub-Tier / Title Selector Bar (shown only on Reborn 2) -->
+          <div class="sub-tier-bar" id="subTierBar" style="display: none;">
+            <div class="sub-tier-group" id="tierSelectorGroup">
+              <!-- Dynamically populated based on active tab -->
+            </div>
+            <div class="sub-tier-desc" id="subTierDescription"></div>
+          </div>
+
+          <div class="tree-canvas-viewport mode-pre" id="skillTreeCanvas">
+            <!-- Official Game Background Image Layer -->
+            <img id="treeBgImage" class="canvas-bg-layer" src="assets/skills/lines/SkillTreeLine1.png" alt="Skill Tree Lines">
+
+            <!-- Seamless 4px Cyan SVG Extension Lines Layer -->
+            <svg id="svgConnectors" class="canvas-svg-layer" viewBox="0 0 820 450" preserveAspectRatio="none">
+              <!-- Dynamic 4px #73b1b8 RB2 extension lines appended here -->
+            </svg>
+
+            <!-- Interactive Skill Nodes Layer -->
+            <div id="treeNodes" class="canvas-nodes-layer">
+              <!-- Dynamic .skill-node elements appended here -->
+            </div>
+          </div>
+
+          <!-- Reborn 1 Horizontal 4-Column Row Container (ดิน | น้ำ | ไฟ | ลม) -->
+          <div id="rb1GridContainer" class="rb1-grid-container" style="display: none;">
+            <!-- Populated dynamically when Reborn 1 tab is active -->
+          </div>
+
+          <!-- Smart Control Bar (Hybrid Waivern-style Quick Upgrade & Info Bar) -->
+          <section id="smartControlBar" class="smart-control-bar" aria-label="แถบควบคุมสกิลที่เลือก">
+            <div class="scb-empty" id="scbEmptyHint">
+              💡 คลิกที่ไอคอนสกิลด้านบนเพื่อเลือกดูรายละเอียดและอัพ/ลดเลเวล (คลิกซ้าย +1 | คลิกขวา -1 | Shift+คลิก อัพเต็ม)
+            </div>
+            <div class="scb-content" id="scbContent" style="display: none;">
+              <div class="scb-left">
+                <img id="scbIcon" class="scb-icon" src="" alt="">
+                <div class="scb-info">
+                  <div class="scb-title-row">
+                    <strong id="scbName">ชื่อสกิล</strong>
+                    <span id="scbBadges" class="scb-badges"></span>
+                  </div>
+                  <div id="scbDesc" class="scb-desc">คำอธิบายสกิล</div>
+                  <div id="scbMeta" class="scb-meta"></div>
+                </div>
+              </div>
+              <div class="scb-actions">
+                <button type="button" id="scbBtnMinus" class="scb-btn" title="ลด 1 เลเวล">−</button>
+                <span id="scbLevelDisplay" class="scb-level-display">0 / 10</span>
+                <button type="button" id="scbBtnPlus" class="scb-btn scb-btn-plus" title="เพิ่ม 1 เลเวล">+</button>
+                <button type="button" id="scbBtnMax" class="scb-btn scb-btn-gold" title="อัพเต็ม Max">MAX</button>
+                <button type="button" id="scbBtnReset" class="scb-btn scb-btn-danger" title="รีเซ็ตเหลือ 0">ลบ</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Canvas Legend & Shortcuts Bar -->
+          <div class="tree-canvas-legend">
+            <div class="legend-shortcuts">
+              <span><kbd>คลิกซ้าย</kbd> +1 เลเวล</span>
+              <span><kbd>คลิกขวา</kbd> -1 เลเวล</span>
+              <span><kbd>Shift + คลิก</kbd> อัพเต็ม (MAX)</span>
+              <span><kbd>Ctrl/Alt + คลิก</kbd> รีเซ็ตสกิล</span>
+              <span><kbd>ล้อเลื่อนเมาส์</kbd> เพิ่ม/ลดเลเวล</span>
+            </div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Floating Hover Tooltip -->
+  <aside id="skillTooltip" class="ts-tooltip" style="display: none;" role="tooltip" aria-hidden="true">
+    <div class="tooltip-header">
+      <img id="ttIcon" class="tooltip-icon" src="" alt="">
+      <div class="tooltip-titles">
+        <h3 id="ttName">ชื่อสกิล</h3>
+        <div class="tooltip-badges">
+          <span id="ttBadgeElem" class="tooltip-badge">ธาตุ</span>
+          <span id="ttBadgeTier" class="tooltip-badge">ก่อนจุติ</span>
+          <span id="ttBadgeType" class="tooltip-badge">เวทมนตร์</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cross-Element Warning Badge (if applicable) -->
+    <div id="ttCrossWarning" class="tooltip-cross-warning" style="display: none;">
+      <span class="warning-icon">⚠️</span>
+      <span>สกิลต่างธาตุ: คิดแต้มพื้นฐานเป็น 2 เท่า!</span>
+    </div>
+
+    <!-- Attributes Grid -->
+    <div class="tooltip-grid">
+      <div class="tooltip-grid-item">
+        <span class="label">ระดับปัจจุบัน:</span>
+        <span class="val" id="ttLevel">0 / 10</span>
+      </div>
+      <div class="tooltip-grid-item">
+        <span class="label">ใช้ SP:</span>
+        <span class="val" id="ttSp">0</span>
+      </div>
+      <div class="tooltip-grid-item">
+        <span class="label">ขอบเขต:</span>
+        <span class="val" id="ttScope">1 เป้าหมาย</span>
+      </div>
+      <div class="tooltip-grid-item">
+        <span class="label">แต้มที่ใช้ไป:</span>
+        <span class="val" id="ttCost">0 แต้ม</span>
+      </div>
+    </div>
+
+    <!-- Lore / Description -->
+    <div class="tooltip-desc" id="ttDesc">
+      คำอธิบายสกิล
+    </div>
+
+    <!-- Prerequisites Checklist -->
+    <div class="tooltip-prereqs" id="ttPrereqsContainer">
+      <div class="tooltip-prereqs-title">เงื่อนไขก่อนหน้า (Prerequisites):</div>
+      <div id="ttPrereqsList">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+
+    <!-- Interaction Hint -->
+    <div class="tooltip-hint">
+      คลิกซ้าย: +1 | คลิกขวา: -1 | Shift: เต็ม | Ctrl: รีเซ็ต
+    </div>
+  </aside>
+
+  <!-- Summary & Loadout Drawer Backdrop -->
+  <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+  <!-- Summary & Loadout Drawer -->
+  <aside id="summaryDrawer" class="summary-drawer" aria-label="หน้าต่างสรุปบิลด์และบันทึก" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>
+        <span>📜 สรุปบิลด์ & ช่องเซฟ</span>
+      </h2>
+      <button type="button" id="btnCloseDrawer" class="btn-close-drawer" aria-label="ปิดหน้าต่าง">✕</button>
+    </div>
+
+    <div class="drawer-content">
+
+      <!-- Section 1: Points Breakdown -->
+      <section class="drawer-section">
+        <h3 class="drawer-section-title">📊 สรุปการใช้แต้มตามสาย</h3>
+        <div class="tree-points-breakdown">
+          <div class="breakdown-item">
+            <span class="name" style="color: var(--color-earth);">ธาตุดิน:</span>
+            <span class="points" id="sumEarthPoints">0 แต้ม</span>
+          </div>
+          <div class="breakdown-item">
+            <span class="name" style="color: var(--color-water);">ธาตุน้ำ:</span>
+            <span class="points" id="sumWaterPoints">0 แต้ม</span>
+          </div>
+          <div class="breakdown-item">
+            <span class="name" style="color: var(--color-fire);">ธาตุไฟ:</span>
+            <span class="points" id="sumFirePoints">0 แต้ม</span>
+          </div>
+          <div class="breakdown-item">
+            <span class="name" style="color: var(--color-wind);">ธาตุลม:</span>
+            <span class="points" id="sumWindPoints">0 แต้ม</span>
+          </div>
+          <div class="breakdown-item">
+            <span class="name" style="color: #f59e0b;">จุติ 1:</span>
+            <span class="points" id="sumRb1Points">0 แต้ม</span>
+          </div>
+          <div class="breakdown-item">
+            <span class="name" style="color: var(--color-rb2);">จุติ 2:</span>
+            <span class="points" id="sumRb2Points">0 แต้ม</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Learned Skills List -->
+      <section class="drawer-section">
+        <h3 class="drawer-section-title">
+          <span>⚔️ รายการสกิลที่เรียน (<span id="learnedSkillsCount">0</span> สกิล)</span>
+        </h3>
+        <div class="learned-skills-list" id="learnedSkillsContainer">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- Section 3: Text Export for Discord / Forum -->
+      <section class="drawer-section">
+        <h3 class="drawer-section-title">💬 ส่งออกข้อความ (Discord / Forum)</h3>
+        <textarea id="textExportArea" class="text-export-box" readonly placeholder="คลิกปุ่มเพื่อสร้างข้อความสรุปบิลด์..."></textarea>
+        <button type="button" id="btnCopyExportText" class="ts-btn btn-gold" style="justify-content: center;">
+          <span>📋 คัดลอกข้อความสรุปบิลด์</span>
+        </button>
+      </section>
+
+      <!-- Section 4: 5 LocalStorage Slots -->
+      <section class="drawer-section">
+        <h3 class="drawer-section-title">💾 บันทึกบิลด์ (5 ช่องเซฟ)</h3>
+        <div class="slots-container" id="slotsContainer">
+          <!-- Slots 1 to 5 populated dynamically -->
+        </div>
+      </section>
+
+    </div>
+  </aside>
+
+  <!-- Toast Notification Floating Element -->
+  <div id="toastNotification" class="ts-toast" role="status" aria-live="polite">
+    คัดลอกสำเร็จ!
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/skills_data.js"></script>
+  <script src="js/ts_skill_engine.js"></script>
+  <script src="js/ts_skill_ui.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.TSSkillUI && typeof window.TSSkillUI.init === 'function') {
+        window.TSSkillUI.init();
+      }
+    });
+  </script>
+</body>
+</html>

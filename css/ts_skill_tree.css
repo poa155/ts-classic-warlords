@@ -1,0 +1,2227 @@
+/**
+ * TS Online Classic - Skill Tree Simulator Stylesheet
+ * Authentic In-Game Three Kingdoms / Parchment & Wood Aesthetic
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* Wood Frame & Borders */
+  --ts-wood-darkest: #150b04;
+  --ts-wood-dark: #261307;
+  --ts-wood-medium: #42220d;
+  --ts-wood-border: #6d3916;
+  --ts-wood-light: #945325;
+  --ts-wood-highlight: #b66d34;
+
+  /* Parchment & Backgrounds */
+  --ts-parchment-light: #f7f1e1;
+  --ts-parchment-bg: #ece2cb;
+  --ts-parchment-panel: #dfd1b3;
+  --ts-parchment-border: #a48c68;
+  --ts-parchment-dark: #caa778;
+  --ts-parchment-text: #2c1a0e;
+  --ts-parchment-text-muted: #5e432d;
+
+  /* Gold & Accents */
+  --ts-gold: #ffd700;
+  --ts-gold-bright: #ffe866;
+  --ts-gold-dark: #b89128;
+  --ts-gold-glow: rgba(255, 215, 0, 0.75);
+
+  /* Element Themes */
+  --color-earth: #b8860b;
+  --color-earth-light: #dfa725;
+  --color-earth-dark: #664a06;
+  --glow-earth: rgba(223, 167, 37, 0.75);
+
+  --color-water: #1e90ff;
+  --color-water-light: #5db0ff;
+  --color-water-dark: #0a4c91;
+  --glow-water: rgba(30, 144, 255, 0.75);
+
+  --color-fire: #d9381e;
+  --color-fire-light: #ff6045;
+  --color-fire-dark: #7e1b09;
+  --glow-fire: rgba(217, 56, 30, 0.75);
+
+  --color-wind: #2e8b57;
+  --color-wind-light: #4cc782;
+  --color-wind-dark: #134e2c;
+  --glow-wind: rgba(46, 139, 87, 0.75);
+
+  --color-rb2: #9932cc;
+  --color-rb2-light: #c269f5;
+  --color-rb2-dark: #4f156d;
+  --glow-rb2: rgba(153, 50, 204, 0.75);
+
+  /* HUD Status */
+  --status-positive: #22c55e;
+  --status-positive-glow: rgba(34, 197, 94, 0.5);
+  --status-negative: #ef4444;
+  --status-negative-glow: rgba(239, 68, 68, 0.6);
+
+  /* Font Families */
+  --font-main: 'Sarabun', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+  --font-heading: 'Kanit', 'Noto Sans Thai', 'Sarun\'s ThangLuang', var(--font-main);
+}
+
+/* ========================================================
+   Base Reset & Body
+   ======================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ========================================================
+   Main Container (1440px matching index.html)
+   ======================================================== */
+.ts-app-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ========================================================
+   App Header & Title Banner (Warlords Database Style)
+   ======================================================== */
+.ts-header {
+  max-width: 1380px;
+  margin: 0 auto 10px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  position: relative;
+}
+
+.ts-header::before {
+  display: none;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.header-logo-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--ts-gold);
+  box-shadow: 0 0 10px var(--ts-gold-glow);
+  background: var(--ts-wood-darkest);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-logo-icon img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.header-title-group h1 {
+  font-family: var(--font-main);
+  font-size: 24px;
+  font-weight: 700;
+  color: #1e3a8a;
+  text-shadow: none;
+  letter-spacing: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-title-group .app-version-badge {
+  font-size: 11px;
+  background: #10b981;
+  color: #ffffff;
+  border: none;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.header-title-group .subtitle {
+  font-size: 12.5px;
+  color: #475569;
+  margin-top: 2px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ========================================================
+   Standard Clean Web Buttons (Matching Warlords Database)
+   ======================================================== */
+.ts-btn {
+  font-family: var(--font-main);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #334155;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease-in-out;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  text-shadow: none;
+}
+
+.ts-btn:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  color: #0f172a;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  transform: translateY(-1px);
+}
+
+.ts-btn:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.ts-btn.btn-gold {
+  background: #2563eb;
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
+
+.ts-btn.btn-gold:hover {
+  background: #1d4ed8;
+  border-color: #1e40af;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+}
+
+.ts-btn.btn-danger {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #dc2626;
+}
+
+.ts-btn.btn-danger:hover {
+  background: #fee2e2;
+  border-color: #f87171;
+  color: #b91c1c;
+  box-shadow: 0 2px 6px rgba(220, 38, 38, 0.15);
+}
+
+/* ========================================================
+   Stats & Budget Console Panel (Clean White Card Style)
+   ======================================================== */
+.stats-console {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px 16px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Character Element Selection Row */
+.elem-select-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.elem-select-label {
+  font-family: var(--font-main);
+  font-size: 13px;
+  font-weight: 700;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.elem-buttons-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.btn-elem {
+  font-family: var(--font-main);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s ease;
+}
+
+.btn-elem img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.btn-elem:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.btn-elem.active[data-elem="earth"] {
+  background: var(--color-earth);
+  border-color: #ffd700;
+  color: #ffffff;
+  box-shadow: 0 0 12px var(--glow-earth);
+}
+
+.btn-elem.active[data-elem="water"] {
+  background: var(--color-water);
+  border-color: #8ed0ff;
+  color: #ffffff;
+  box-shadow: 0 0 12px var(--glow-water);
+}
+
+.btn-elem.active[data-elem="fire"] {
+  background: var(--color-fire);
+  border-color: #ffa394;
+  color: #ffffff;
+  box-shadow: 0 0 12px var(--glow-fire);
+}
+
+.btn-elem.active[data-elem="wind"] {
+  background: var(--color-wind);
+  border-color: #85e8ad;
+  color: #ffffff;
+  box-shadow: 0 0 12px var(--glow-wind);
+}
+
+/* Inputs & HUD Row */
+.console-body-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .console-body-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Inputs Cluster */
+.character-inputs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 6px;
+}
+
+.input-card {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 5px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.input-card label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569;
+  letter-spacing: 0.1px;
+  white-space: nowrap;
+}
+
+.input-card input {
+  font-family: var(--font-main);
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  background: transparent;
+  border: none;
+  outline: none;
+  width: 100%;
+  line-height: 1.2;
+}
+
+.input-card:focus-within {
+  background: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* HUD Budget Console Boxes (Modern Clean Slate + Accent) */
+.hud-budget-cluster {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hud-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 5px 12px;
+  min-width: 106px;
+  text-align: center;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.hud-box .hud-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #475569;
+  text-shadow: none;
+}
+
+.hud-box .hud-value {
+  font-family: var(--font-main);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #1e3a8a;
+  text-shadow: none;
+}
+
+.hud-box.hud-total {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+.hud-box.hud-remaining.positive {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+
+.hud-box.hud-remaining.positive .hud-value {
+  color: #059669;
+  text-shadow: none;
+}
+
+.hud-box.hud-remaining.over-budget {
+  background: #fef2f2;
+  border-color: #ef4444;
+  animation: pulse-danger 1.5s infinite;
+}
+
+.hud-box.hud-remaining.over-budget .hud-value {
+  color: #dc2626;
+  text-shadow: none;
+}
+
+@keyframes pulse-danger {
+  0%, 100% {
+    box-shadow: 0 0 6px rgba(239, 68, 68, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 14px rgba(239, 68, 68, 0.7);
+  }
+}
+
+.reborn-bonus-note {
+  font-size: 10px;
+  color: #64748b;
+  font-style: normal;
+  margin-top: 1px;
+}
+
+/* Quick Action Toolbar */
+.console-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 7px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ========================================================
+   5 Navigation Tabs (Wood / Element Plaque Style)
+   ======================================================== */
+.nav-tabs-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-tabs-bar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav-tab {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 18px;
+  color: #d8c2aa;
+  background: linear-gradient(180deg, var(--ts-wood-medium) 0%, var(--ts-wood-dark) 100%);
+  border: 2px solid var(--ts-wood-border);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.15s ease;
+  position: relative;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+.nav-tab img.tab-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.nav-tab:hover {
+  background: linear-gradient(180deg, var(--ts-wood-light) 0%, var(--ts-wood-medium) 100%);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.nav-tab.active {
+  background: #f3ebd6;
+  color: var(--ts-parchment-text);
+  border-color: var(--ts-wood-border);
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.3);
+  text-shadow: none;
+  transform: none;
+}
+
+.nav-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--ts-parchment-bg);
+  z-index: 10;
+}
+
+/* Element color accents on active tab */
+.nav-tab.active[data-tab="earth"] {
+  border-top: 4px solid var(--color-earth);
+}
+.nav-tab.active[data-tab="water"] {
+  border-top: 4px solid var(--color-water);
+}
+.nav-tab.active[data-tab="fire"] {
+  border-top: 4px solid var(--color-fire);
+}
+.nav-tab.active[data-tab="wind"] {
+  border-top: 4px solid var(--color-wind);
+}
+.nav-tab.active[data-tab="reborn2"] {
+  border-top: 4px solid var(--color-rb2);
+}
+
+.tab-badge {
+  font-size: 11px;
+  background: rgba(0, 0, 0, 0.4);
+  color: var(--ts-gold);
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.nav-tab.active .tab-badge {
+  background: var(--ts-wood-medium);
+  color: #fff;
+}
+
+/* Sub-Tier & Job Filter Bar */
+.sub-tier-bar {
+  background: #ece0c5;
+  border: 2px solid var(--ts-wood-border);
+  border-radius: 0 8px 8px 8px;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.sub-tier-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tier-pill {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--ts-parchment-border);
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--ts-parchment-text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s ease;
+}
+
+.tier-pill:hover {
+  background: #ffffff;
+  border-color: var(--ts-wood-border);
+}
+
+.tier-pill.active {
+  background: var(--ts-wood-medium);
+  border-color: var(--ts-gold-dark);
+  color: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.sub-tier-desc {
+  font-size: 12px;
+  color: var(--ts-parchment-text-muted);
+  font-style: italic;
+}
+
+/* ========================================================
+   Skill Tree Canvas Area (565x300 Aspect Ratio)
+   ======================================================== */
+.tree-canvas-wrapper {
+  background: linear-gradient(180deg, #efe6cf 0%, #e5d8b9 100%);
+  border: 4px solid #4e2e16;
+  outline: 2px solid #c9a66b;
+  outline-offset: -6px;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.tree-canvas-viewport {
+  width: 100%;
+  max-width: 585px;
+  margin: 0 auto;
+  aspect-ratio: 665 / 380;
+  position: relative;
+  background: transparent;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+/* Pre-Reborn Expanded Mode (820x450 capped to authentic ~56px icon scale) */
+.tree-canvas-viewport.mode-pre {
+  max-width: 720px;
+  aspect-ratio: 820 / 450;
+}
+
+.tree-canvas-viewport.mode-pre .canvas-bg-layer {
+  top: calc(66 / 450 * 100%);
+  left: calc(130 / 820 * 100%);
+  width: calc(565 / 820 * 100%);
+  height: calc(300 / 450 * 100%);
+}
+
+.tree-canvas-viewport.mode-pre .skill-node {
+  width: calc(64 / 820 * 100cqw);
+  height: calc(64 / 820 * 100cqw);
+}
+
+/* Reborn 2 Mode (665x380 capped to authentic ~56px icon scale) */
+.tree-canvas-viewport.mode-rb2 {
+  max-width: 585px;
+  aspect-ratio: 665 / 380;
+}
+
+/* Background Texture Layer (565x300 inside 665x380 viewport) */
+.canvas-bg-layer {
+  position: absolute;
+  top: calc(40 / 380 * 100%);
+  left: calc(50 / 665 * 100%);
+  width: calc(565 / 665 * 100%);
+  height: calc(300 / 380 * 100%);
+  object-fit: fill;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Seamless 4px Cyan Extension SVG Layer */
+.canvas-svg-layer {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.svg-connector {
+  display: none;
+}
+
+.svg-rb2-ext {
+  stroke: #73b1b8;
+  stroke-width: 4;
+  stroke-linecap: butt;
+  fill: none;
+  opacity: 1;
+}
+
+.svg-rb2-ext.locked {
+  opacity: 0.55;
+  stroke-dasharray: 4 3;
+}
+
+.svg-rb2-ext.active {
+  stroke: #4d9ba4;
+  filter: drop-shadow(0 0 2px rgba(77, 155, 164, 0.55));
+}
+
+/* Nodes Container Layer */
+.canvas-nodes-layer {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 3;
+}
+
+/* ========================================================
+   Skill Node Styling (Authentic TS Classic Game Look)
+   ======================================================== */
+.skill-node {
+  position: absolute;
+  width: calc(64 / 665 * 100cqw);
+  height: calc(64 / 665 * 100cqw);
+  min-width: 20px;
+  min-height: 20px;
+  cursor: pointer;
+  border-radius: 3px;
+  background: #180d05;
+  border: 1px solid #1a1a1a;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+  transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  user-select: none;
+}
+
+.skill-node:hover {
+  transform: scale(1.06);
+  z-index: 100;
+}
+
+/* 4-corner Golden Selection Frame (Authentic Game Style) */
+.skill-node.selected {
+  z-index: 60;
+  outline: 2px solid #f5b82e;
+  outline-offset: 1px;
+  box-shadow: 0 0 12px rgba(245, 184, 46, 0.85), inset 0 0 0 1px #fff3b0;
+}
+
+.skill-node.rb2-ext-node {
+  border-color: #d97706;
+}
+
+.node-rb2-tag {
+  position: absolute;
+  top: -7px;
+  left: -4px;
+  background: linear-gradient(135deg, #f59e0b, #b45309);
+  color: #fffbeb;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 0 4px;
+  border-radius: 3px;
+  border: 1px solid #fde68a;
+  line-height: 1.3;
+  pointer-events: none;
+  z-index: 14;
+  text-shadow: 0 1px 1px rgba(0,0,0,0.8);
+}
+
+/* Empty Slot in RB2 (64x64 px authentic game parchment slot - solid border, dim vs bright) */
+.empty-slot {
+  position: absolute;
+  width: calc(64 / 665 * 100cqw);
+  height: calc(64 / 665 * 100cqw);
+  border: 2px solid #7d6748;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  transition: background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.empty-slot.slot-locked {
+  border-color: #8c7656;
+  background: rgba(168, 150, 120, 0.48);
+  box-shadow: inset 0 0 8px rgba(74, 52, 24, 0.25);
+  cursor: default;
+}
+
+.empty-slot.slot-unlocked {
+  border-color: #6b5335;
+  background: rgba(253, 249, 238, 0.92);
+  box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.7), 0 1px 3px rgba(74, 52, 24, 0.2);
+  cursor: default;
+}
+
+.empty-slot.drag-over,
+.skill-node.rb2-slot-node.drag-over {
+  outline: 2px solid #f59e0b;
+  outline-offset: 1px;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.75);
+}
+
+.skill-node.rb2-slot-node {
+  cursor: grab;
+}
+
+.skill-node.rb2-slot-node:active {
+  cursor: grabbing;
+}
+
+/* Title Pill Buttons (Reborn 2) */
+.title-pill {
+  background: #2d1a0e;
+  border: 1px solid #7c481e;
+  color: #e2e8f0;
+  padding: 5px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.title-pill:hover {
+  background: #4a2b17;
+  color: #ffffff;
+}
+
+.title-pill.active {
+  background: #eab308;
+  border-color: #fef08a;
+  color: #1c1000;
+  box-shadow: 0 0 10px rgba(234, 179, 8, 0.5);
+}
+
+.title-pill.locked {
+  opacity: 0.5;
+  filter: grayscale(80%);
+  cursor: not-allowed;
+}
+
+.skill-node img.node-icon {
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Node States */
+.skill-node.locked {
+  filter: grayscale(65%) brightness(0.72);
+  opacity: 0.88;
+}
+
+.skill-node.hard-blocked {
+  filter: grayscale(100%) brightness(0.55);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.skill-node.available {
+  filter: brightness(0.96);
+}
+
+.skill-node.available:hover {
+  filter: brightness(1.06);
+}
+
+.skill-node.learned {
+  border-color: #222;
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.45);
+}
+
+.skill-node.maxed {
+  border-color: #facc15;
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.7);
+}
+
+/* Authentic Game Current Level Orange Circle Badge (Top-Right) */
+.node-level-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, #fb923c, #ea580c 65%, #9a3412);
+  border: 1.5px solid #431407;
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+  z-index: 15;
+  line-height: 1;
+}
+
+.node-level-badge.is-zero {
+  display: none;
+}
+
+/* Authentic Game Max Level Number (Bottom-Right) */
+.node-max-badge {
+  position: absolute;
+  bottom: 1px;
+  right: 3px;
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 1px 3px #000;
+  pointer-events: none;
+  z-index: 12;
+  line-height: 1;
+}
+
+.skill-node.maxed .node-level-badge {
+  background: #b8860b;
+  border-color: var(--ts-gold);
+  color: #fffbe6;
+  box-shadow: 0 0 6px var(--ts-gold-glow);
+}
+
+/* Floating +/- Control Overlay on Hover */
+.node-quick-controls {
+  position: absolute;
+  top: -18px;
+  display: none;
+  align-items: center;
+  gap: 3px;
+  background: rgba(18, 9, 3, 0.9);
+  border: 1px solid var(--ts-wood-border);
+  border-radius: 10px;
+  padding: 1px 3px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  z-index: 101;
+}
+
+.skill-node:hover .node-quick-controls {
+  display: flex;
+}
+
+.node-btn-ctrl {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ts-wood-medium);
+  border: 1px solid var(--ts-wood-light);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.node-btn-ctrl:hover {
+  background: var(--ts-gold-dark);
+  color: #000;
+}
+
+/* Cross-Tree Dependency Badge */
+.cross-tree-badge {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #9932cc;
+  border: 1px solid #e0b0ff;
+  font-size: 9px;
+  font-weight: 700;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+/* Canvas Legend / Guide Bar */
+.tree-canvas-legend {
+  background: linear-gradient(180deg, var(--ts-wood-medium) 0%, var(--ts-wood-dark) 100%);
+  border-top: 1px solid var(--ts-wood-border);
+  padding: 6px 14px;
+  font-size: 12px;
+  color: #d1b89d;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.legend-shortcuts {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.legend-shortcuts span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legend-shortcuts kbd {
+  background: var(--ts-wood-darkest);
+  border: 1px solid var(--ts-wood-border);
+  border-radius: 3px;
+  padding: 1px 5px;
+  font-size: 10px;
+  color: var(--ts-gold);
+  font-family: monospace;
+}
+
+/* ========================================================
+   Floating Rich Tooltip (Ancient Parchment Scroll)
+   ======================================================== */
+.ts-tooltip {
+  position: fixed;
+  z-index: 9999;
+  width: 320px;
+  max-width: 90vw;
+  background: #f5eedc;
+  border: 3px solid var(--ts-wood-border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7), 0 0 16px rgba(109, 57, 22, 0.3);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: opacity 0.12s ease;
+}
+
+.tooltip-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--ts-parchment-border);
+  padding-bottom: 8px;
+}
+
+.tooltip-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  border: 1.5px solid var(--ts-wood-border);
+  object-fit: cover;
+  background: #000;
+}
+
+.tooltip-titles h3 {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ts-parchment-text);
+  line-height: 1.2;
+}
+
+.tooltip-badges {
+  display: flex;
+  gap: 4px;
+  margin-top: 3px;
+  flex-wrap: wrap;
+}
+
+.tooltip-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--ts-wood-medium);
+  color: #fff;
+}
+
+.tooltip-badge.elem-earth { background: var(--color-earth); }
+.tooltip-badge.elem-water { background: var(--color-water); }
+.tooltip-badge.elem-fire  { background: var(--color-fire); }
+.tooltip-badge.elem-wind  { background: var(--color-wind); }
+.tooltip-badge.elem-spirit{ background: var(--color-rb2); }
+
+/* Cross-Element Penalty Alert Box */
+.tooltip-cross-warning {
+  background: #fff3cd;
+  border: 1px solid #ffeeba;
+  color: #856404;
+  border-radius: 5px;
+  padding: 6px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tooltip-cross-warning .warning-icon {
+  font-size: 14px;
+}
+
+/* Tooltip Attributes Table */
+.tooltip-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 10px;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid var(--ts-parchment-border);
+  border-radius: 4px;
+  padding: 6px 8px;
+}
+
+.tooltip-grid-item {
+  display: flex;
+  justify-content: space-between;
+}
+
+.tooltip-grid-item .label {
+  color: var(--ts-parchment-text-muted);
+}
+
+.tooltip-grid-item .val {
+  font-weight: 700;
+  color: var(--ts-parchment-text);
+}
+
+.tooltip-desc {
+  font-size: 12px;
+  color: var(--ts-parchment-text);
+  line-height: 1.4;
+  font-style: italic;
+  padding: 4px 0;
+}
+
+/* Prerequisite Checklist */
+.tooltip-prereqs {
+  border-top: 1px solid var(--ts-parchment-border);
+  padding-top: 6px;
+  font-size: 11.5px;
+}
+
+.tooltip-prereqs-title {
+  font-weight: 700;
+  color: var(--ts-parchment-text-muted);
+  margin-bottom: 4px;
+}
+
+.tooltip-prereq-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.tooltip-prereq-item.unlocked {
+  color: #166534;
+}
+
+.tooltip-prereq-item.locked {
+  color: #991b1b;
+}
+
+.tooltip-hint {
+  border-top: 1px dashed var(--ts-parchment-border);
+  padding-top: 6px;
+  font-size: 10.5px;
+  color: var(--ts-parchment-text-muted);
+  text-align: center;
+}
+
+/* ========================================================
+   Summary & Loadout Drawer
+   ======================================================== */
+.drawer-backdrop {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(2px);
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.drawer-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.summary-drawer {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  width: 460px;
+  max-width: 92vw;
+  background: #f8fafc;
+  border-left: 1px solid #cbd5e1;
+  box-shadow: -8px 0 30px rgba(15, 23, 42, 0.18);
+  z-index: 2001;
+  transform: translateX(100%);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.summary-drawer.open {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.drawer-header h2 {
+  font-family: var(--font-main);
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e3a8a;
+  text-shadow: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-close-drawer {
+  background: transparent;
+  border: none;
+  color: #64748b;
+  font-size: 22px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.btn-close-drawer:hover {
+  color: #0f172a;
+}
+
+.drawer-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.drawer-section {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.drawer-section-title {
+  font-family: var(--font-main);
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e3a8a;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 6px;
+}
+
+/* Tree Points Breakdown Bar */
+.tree-points-breakdown {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.breakdown-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 6px 8px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.breakdown-item .name {
+  font-weight: 600;
+}
+
+.breakdown-item .points {
+  font-family: var(--font-main);
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* Learned Skills List */
+.learned-skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.learned-skill-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 1px solid var(--ts-parchment-border);
+  border-radius: 5px;
+  padding: 6px 10px;
+  gap: 8px;
+}
+
+.learned-skill-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.learned-skill-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.learned-skill-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ts-wood-darkest);
+}
+
+.learned-skill-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ts-wood-light);
+}
+
+.learned-skill-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 5 LocalStorage Slots */
+.slots-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.slot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid var(--ts-parchment-border);
+  border-radius: 5px;
+  padding: 6px 10px;
+  gap: 8px;
+}
+
+.slot-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.slot-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ts-wood-darkest);
+}
+
+.slot-time {
+  font-size: 10px;
+  color: var(--ts-parchment-text-muted);
+}
+
+.slot-actions {
+  display: flex;
+  gap: 4px;
+}
+
+/* Discord / Forum Text Export */
+.text-export-box {
+  width: 100%;
+  height: 90px;
+  font-family: monospace;
+  font-size: 11px;
+  padding: 8px;
+  border: 1px solid var(--ts-parchment-border);
+  border-radius: 4px;
+  background: #fff;
+  resize: none;
+  color: var(--ts-parchment-text);
+}
+
+/* Toast Notifications */
+.ts-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: rgba(21, 11, 4, 0.95);
+  border: 1.5px solid var(--ts-gold);
+  border-radius: 6px;
+  color: #fff9e6;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 18px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6), 0 0 10px var(--ts-gold-glow);
+  z-index: 99999;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ts-toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* ========================================================
+   Responsive Media Queries
+   ======================================================== */
+@media (max-width: 768px) {
+  .nav-tab {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .hud-budget-cluster {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .hud-box {
+    min-width: 90px;
+    padding: 6px 10px;
+  }
+
+  .hud-box .hud-value {
+    font-size: 18px;
+  }
+
+  .tree-canvas-legend {
+    font-size: 10.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .skill-node {
+    min-width: 20px;
+    min-height: 20px;
+  }
+
+  .node-level-badge {
+    font-size: 8px;
+    padding: 0 2px;
+    bottom: -5px;
+    right: -3px;
+  }
+
+  .skill-node.locked::after {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+
+/* ========================================================
+   Reborn Tier Selector, Opposing Element Lock & Blue Pearls
+   ======================================================== */
+.reborn-tier-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.btn-rb-tier {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-family: var(--font-main);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: default;
+  transition: all 0.15s ease;
+}
+
+.btn-rb-tier.active {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+  box-shadow: none;
+}
+
+.nav-tab.opposing-locked,
+.nav-tab.tier-locked {
+  opacity: 0.38;
+  filter: grayscale(90%) brightness(0.65);
+  cursor: not-allowed;
+  position: relative;
+}
+
+/* ========================================================
+   Reborn 1 Split 2x2 Element Grid (Warm Cream Parchment)
+   ======================================================== */
+.rb1-grid-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 12px;
+  background: #dfd1b2;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+@media (max-width: 720px) {
+  .rb1-grid-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rb1-elem-card {
+  background: #efe6cf;
+  border: 2px solid #9c7e52;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 6px rgba(74, 46, 20, 0.2);
+}
+
+.rb1-elem-card.opposing-locked {
+  opacity: 0.48;
+  filter: grayscale(85%);
+  pointer-events: none;
+}
+
+.rb1-elem-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background: linear-gradient(180deg, #5a3820 0%, #3f2412 100%);
+  border-bottom: 1px solid #c9a66b;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fef3c7;
+}
+
+.rb1-elem-header .rb1-cost-tag {
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fde68a;
+}
+
+.rb1-elem-viewport {
+  width: 100%;
+  aspect-ratio: 340 / 400;
+  position: relative;
+  background: linear-gradient(180deg, #efe6cf 0%, #e5d8b9 100%);
+  container-type: inline-size;
+  overflow: hidden;
+}
+
+.rb1-elem-viewport .rb1-bg-slice {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  object-fit: fill;
+}
+
+.rb1-elem-viewport .rb1-svg-layer {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.rb1-elem-viewport .rb1-nodes-layer {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 3;
+}
+
+.rb1-elem-viewport .skill-node {
+  width: calc(64 / 340 * 100cqw);
+  height: calc(64 / 340 * 100cqw);
+}
+
+/* ========================================================
+   Smart Control Bar (Authentic In-Game Tan Parchment Inset)
+   ======================================================== */
+.smart-control-bar {
+  background: linear-gradient(180deg, #dfd1b2 0%, #d4c29d 100%);
+  border-top: 2px solid #a6885b;
+  padding: 10px 16px;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+}
+
+.scb-empty {
+  width: 100%;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #4a321a;
+}
+
+.scb-content {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.scb-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 240px;
+}
+
+.scb-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 6px;
+  border: 2px solid #b45309;
+  box-shadow: 0 2px 6px rgba(59, 35, 19, 0.35);
+  background: #2c1b0e;
+  flex-shrink: 0;
+}
+
+.scb-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.scb-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: #2c1b0e;
+  font-size: 15px;
+}
+
+.scb-badges {
+  display: inline-flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.scb-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(74, 46, 20, 0.14);
+  color: #3b2313;
+  border: 1px solid rgba(74, 46, 20, 0.2);
+}
+
+.scb-badge.badge-rb2 {
+  background: #b45309;
+  color: #fffbeb;
+  border-color: #92400e;
+}
+
+.scb-badge.badge-cross {
+  background: #b91c1c;
+  color: #ffffff;
+  border-color: #7f1d1d;
+}
+
+.scb-desc {
+  font-size: 12.5px;
+  color: #3f2814;
+}
+
+.scb-meta {
+  font-size: 11.5px;
+  color: #5c3d22;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.scb-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.scb-btn {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 2px solid #7c4d25;
+  background: linear-gradient(180deg, #f3e4c3 0%, #d4b886 100%);
+  color: #3b2313;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
+  transition: all 0.12s ease;
+}
+
+.scb-btn:hover {
+  filter: brightness(1.06);
+  border-color: #4e2e16;
+}
+
+.scb-btn-plus {
+  background: linear-gradient(180deg, #86efac 0%, #22c55e 100%);
+  border-color: #166534;
+  color: #052e16;
+}
+
+.scb-btn-gold {
+  background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+  border-color: #854d0e;
+  color: #3b2313;
+}
+
+.scb-btn-danger {
+  background: linear-gradient(180deg, #fca5a5 0%, #dc2626 100%);
+  border-color: #7f1d1d;
+  color: #ffffff;
+}
+
+.scb-level-display {
+  min-width: 58px;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 800;
+  color: #6d28d9;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1.5px solid #a6885b;
+  border-radius: 6px;
+  padding: 5px 8px;
+}
+
+
+/* ========================================================
+   Authentic In-Game Skill Window (Left Vertical Tabs + 4-Col RB1)
+   ======================================================== */
+.ts-app-container {
+  max-width: 1440px;
+}
+
+.game-skill-window {
+  background: #2b180c;
+  border: 4px solid #4e2e16;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), inset 0 0 0 1px #c9a66b;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.game-window-titlebar {
+  background: linear-gradient(180deg, #4b2d17 0%, #261409 100%);
+  border-bottom: 2px solid #c9a66b;
+  padding: 6px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.game-window-title {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 800;
+  color: #fef3c7;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  letter-spacing: 0.5px;
+}
+
+.game-window-subtitle {
+  font-size: 11.5px;
+  color: #d4b886;
+  font-weight: 600;
+}
+
+.game-window-body {
+  display: flex;
+  align-items: stretch;
+  min-height: 460px;
+}
+
+/* Left Vertical Sidebar Tabs (Exact Game Style) */
+.nav-tabs-sidebar {
+  width: 136px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #3c2212 0%, #231309 100%);
+  border-right: 3px solid #c9a66b;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-tabs-bar.vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  border-bottom: none;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+}
+
+.nav-tabs-bar.vertical .nav-tab {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 12px 10px;
+  border-radius: 6px;
+  border: 1.5px solid #8a6437;
+  background: linear-gradient(180deg, #54341e 0%, #382112 100%);
+  color: #f5ebd6;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 226, 168, 0.2), 0 2px 4px rgba(0, 0, 0, 0.4);
+  margin: 0;
+  transition: all 0.15s ease;
+}
+
+.nav-tabs-bar.vertical .nav-tab:hover:not(.opposing-locked):not(.tier-locked) {
+  background: linear-gradient(180deg, #6e4528 0%, #4b2d17 100%);
+  border-color: #e6c27a;
+  color: #ffffff;
+}
+
+/* Active Tab: Authentic Crimson-Red Gradient like in-game "จุติใหม่" */
+.nav-tabs-bar.vertical .nav-tab.active {
+  background: linear-gradient(180deg, #c81e1e 0%, #8b1111 60%, #680b0b 100%);
+  border: 2px solid #fde047;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(220, 38, 38, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+.nav-tabs-bar.vertical .nav-tab .tab-label {
+  flex: 1;
+  text-align: center;
+  font-size: 15px;
+  letter-spacing: 0.3px;
+}
+
+.nav-tabs-bar.vertical .nav-tab .tab-emoji {
+  font-size: 16px;
+  width: 20px;
+  text-align: center;
+}
+
+.nav-tabs-bar.vertical .nav-tab .tab-badge {
+  background: rgba(0, 0, 0, 0.45);
+  color: #fde68a;
+  border: 1px solid rgba(253, 224, 71, 0.35);
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 10px;
+}
+
+/* Right Main Parchment Area */
+.game-window-main {
+  flex: 1;
+  min-width: 0;
+  border: none !important;
+  outline: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: linear-gradient(180deg, #efe6cf 0%, #e5d8b9 100%);
+}
+
+.game-window-main .sub-tier-bar {
+  border: none;
+  border-bottom: 1.5px solid #c2ab82;
+  border-radius: 0;
+  background: rgba(215, 198, 165, 0.5);
+  padding: 8px 14px;
+}
+
+/* Reborn 1: 4 Elements in a Single Horizontal Row (ดิน | น้ำ | ไฟ | ลม) */
+.rb1-grid-container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(250px, 1fr));
+  gap: 10px;
+  padding: 12px;
+  background: transparent;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+}
+
+.rb1-elem-card {
+  min-width: 245px;
+}
+
+/* Mobile fallback: 2-row 3-column tabs (ดิน ไฟ จุติ1 / น้ำ ลม จุติ2), no hover popup, balanced proportions */
+@media (max-width: 820px) {
+  #skillTooltip {
+    display: none !important;
+  }
+
+  .game-window-body {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .nav-tabs-sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 2px solid #c9a66b;
+    padding: 6px;
+  }
+
+  .nav-tabs-bar.vertical {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+  }
+
+  /* Custom 2-row mobile order:
+     Row 1: ดิน (1) | ไฟ (2) | จุติ 1 (3)
+     Row 2: น้ำ (4) | ลม (5) | จุติ 2 (6) */
+  #tabEarth   { order: 1; }
+  #tabFire    { order: 2; }
+  #tabReborn1 { order: 3; }
+  #tabWater   { order: 4; }
+  #tabWind    { order: 5; }
+  #tabReborn2 { order: 6; }
+
+  .nav-tabs-bar.vertical .nav-tab {
+    width: 100%;
+    padding: 6px 8px;
+    font-size: 12px;
+    border-radius: 5px;
+  }
+
+  .nav-tabs-bar.vertical .nav-tab .tab-label {
+    font-size: 12.5px;
+  }
+
+  .nav-tabs-bar.vertical .nav-tab .tab-badge {
+    font-size: 10px;
+    padding: 0 5px;
+  }
+
+  /* Fit all 4 Reborn 2 Title buttons cleanly on 1 single row on Mobile */
+  .game-window-main .sub-tier-bar {
+    padding: 6px 8px;
+  }
+
+  .sub-tier-group {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    width: 100%;
+  }
+
+  .title-pill {
+    padding: 5px 4px;
+    font-size: 11px;
+    justify-content: center;
+    gap: 3px;
+    white-space: nowrap;
+    width: 100%;
+  }
+
+  .title-pill span {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  /* Balanced Skill Node Badges on Mobile */
+  .node-max-badge {
+    font-size: 8.5px;
+    bottom: 0;
+    right: 2px;
+  }
+
+  .node-level-badge {
+    min-width: 14px;
+    height: 14px;
+    font-size: 8.5px;
+    top: -4px;
+    right: -4px;
+    padding: 0 2px;
+    border-width: 1px;
+  }
+
+  .node-rb2-tag {
+    font-size: 7px;
+    padding: 0 3px;
+    top: -5px;
+    left: -2px;
+  }
+
+  /* Compact Stats Console & HUD on Mobile */
+  .stats-console {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .elem-select-row {
+    gap: 6px;
+    padding-bottom: 6px;
+  }
+
+  .elem-select-label {
+    font-size: 11.5px;
+  }
+
+  .btn-elem {
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+
+  .btn-elem img {
+    width: 14px;
+    height: 14px;
+  }
+
+  .character-inputs-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+  }
+
+  .input-card {
+    padding: 4px 6px;
+  }
+
+  .input-card label {
+    font-size: 9.5px;
+  }
+
+  .input-card label img {
+    width: 14px;
+    height: 14px;
+  }
+
+  .input-card input {
+    font-size: 13px;
+  }
+
+  .hud-budget-cluster {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    width: 100%;
+  }
+
+  .hud-box {
+    min-width: 0;
+    padding: 4px 6px;
+  }
+
+  .hud-box .hud-label {
+    font-size: 9.5px;
+  }
+
+  .hud-box .hud-value {
+    font-size: 15px;
+  }
+
+  .reborn-bonus-note {
+    font-size: 8.5px;
+  }
+
+  .console-toolbar {
+    padding-top: 5px;
+  }
+
+  .ts-btn {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+
+  /* Compact Smart Control Bar on Mobile */
+  .smart-control-bar {
+    padding: 8px 10px;
+    min-height: 60px;
+  }
+
+  .scb-empty {
+    font-size: 11px;
+  }
+
+  .scb-content {
+    gap: 8px;
+  }
+
+  .scb-left {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .scb-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .scb-title-row {
+    font-size: 13px;
+    gap: 5px;
+  }
+
+  .scb-badge {
+    font-size: 9px;
+    padding: 1px 4px;
+  }
+
+  .scb-desc {
+    font-size: 11px;
+  }
+
+  .scb-meta {
+    font-size: 10px;
+    gap: 6px;
+  }
+
+  .scb-actions {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 5px;
+  }
+
+  .scb-btn {
+    min-width: 30px;
+    height: 30px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
+  .scb-level-display {
+    min-width: 46px;
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+
+  /* Hide desktop mouse/keyboard shortcut bar on mobile */
+  .tree-canvas-legend {
+    display: none;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  #skillTooltip {
+    display: none !important;
+  }
+}
