@@ -483,7 +483,7 @@
 
       if (this.dom.btnResetAll) {
         this.dom.btnResetAll.addEventListener('click', () => {
-          if (confirm('ต้องการรีเซ็ตสกิลทั้งหมดในบิลด์หรือไม่?')) {
+          if (confirm('ต้องการรีเซ็ตสกิลทั้งหมดหรือไม่?')) {
             this.engine.resetAll();
             this.showToast('รีเซ็ตสกิลทั้งหมดเรียบร้อยแล้ว');
           }
@@ -524,7 +524,7 @@
           if (this.dom.textExportArea) {
             this.dom.textExportArea.select();
             this.copyToClipboard(this.dom.textExportArea.value);
-            this.showToast('คัดลอกข้อความสรุปบิลด์เรียบร้อยแล้ว!');
+            this.showToast('คัดลอกข้อความสรุปสกิลเรียบร้อยแล้ว!');
           }
         });
       }
@@ -1617,7 +1617,7 @@
         });
       }
 
-      text += `\n🔗 ลิงก์บิลด์: ${shareUrl}`;
+      text += `\n🔗 ลิงก์สกิล: ${shareUrl}`;
       return text;
     }
 
@@ -1648,7 +1648,7 @@
         `;
 
         row.querySelector('.btn-slot-save').addEventListener('click', () => {
-          const customName = prompt(`ระบุชื่อสำหรับช่องเซฟที่ ${slot.slotIndex}:`, slot.hasData ? slot.name : `บิลด์ช่อง ${slot.slotIndex}`);
+          const customName = prompt(`ระบุชื่อสำหรับช่องเซฟที่ ${slot.slotIndex}:`, slot.hasData ? slot.name : `สกิลช่อง ${slot.slotIndex}`);
           if (customName !== null) {
             this.engine.saveSlot(slot.slotIndex, customName.trim());
             this.renderSlots();
@@ -1695,7 +1695,7 @@
     copyShareUrl() {
       const fullUrl = this.getShareUrl();
       this.copyToClipboard(fullUrl);
-      this.showToast('คัดลอกลิงก์บิลด์เรียบร้อยแล้ว พร้อมแชร์!');
+      this.showToast('คัดลอกลิงก์สกิลเรียบร้อยแล้ว พร้อมแชร์!');
     }
 
     copyToClipboard(text) {

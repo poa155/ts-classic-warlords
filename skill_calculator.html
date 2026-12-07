@@ -131,17 +131,17 @@
           <button id="btnResetTab" class="ts-btn" title="รีเซ็ตสกิลทั้งหมดในแท็บปัจจุบัน">
             <span>↺ รีเซ็ตหน้านี้</span>
           </button>
-          <button id="btnResetAll" class="ts-btn btn-danger" title="รีเซ็ตสกิลทั้งหมดในบิลด์">
+          <button id="btnResetAll" class="ts-btn btn-danger" title="รีเซ็ตสกิลทั้งหมด">
             <span>🗑️ รีเซ็ตทั้งหมด</span>
           </button>
         </div>
 
         <div class="toolbar-group">
-          <button id="btnShareUrl" class="ts-btn btn-gold" title="คัดลอกลิงก์เพื่อแชร์บิลด์นี้">
-            <span>🔗 แชร์ลิงก์บิลด์</span>
+          <button id="btnShareUrl" class="ts-btn btn-gold" title="คัดลอกลิงก์เพื่อแชร์สกิลนี้">
+            <span>🔗 แชร์สกิล</span>
           </button>
-          <button id="btnToggleSummary" class="ts-btn" title="เปิดหน้าต่างสรุปบิลด์และช่องเซฟ">
-            <span>📋 สรุปบิลด์ & บันทึก</span>
+          <button id="btnToggleSummary" class="ts-btn" title="เปิดหน้าต่างสรุปสกิลและช่องเซฟ">
+            <span>📋 สรุปสกิล & บันทึก</span>
           </button>
         </div>
       </div>
@@ -317,10 +317,10 @@
   <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
 
   <!-- Summary & Loadout Drawer -->
-  <aside id="summaryDrawer" class="summary-drawer" aria-label="หน้าต่างสรุปบิลด์และบันทึก" aria-hidden="true">
+  <aside id="summaryDrawer" class="summary-drawer" aria-label="หน้าต่างสรุปสกิลและบันทึก" aria-hidden="true">
     <div class="drawer-header">
       <h2>
-        <span>📜 สรุปบิลด์ & ช่องเซฟ</span>
+        <span>📜 สรุปสกิล & ช่องเซฟ</span>
       </h2>
       <button type="button" id="btnCloseDrawer" class="btn-close-drawer" aria-label="ปิดหน้าต่าง">✕</button>
     </div>
@@ -371,15 +371,15 @@
       <!-- Section 3: Text Export for Discord / Forum -->
       <section class="drawer-section">
         <h3 class="drawer-section-title">💬 ส่งออกข้อความ (Discord / Forum)</h3>
-        <textarea id="textExportArea" class="text-export-box" readonly placeholder="คลิกปุ่มเพื่อสร้างข้อความสรุปบิลด์..."></textarea>
+        <textarea id="textExportArea" class="text-export-box" readonly placeholder="คลิกปุ่มเพื่อสร้างข้อความสรุปสกิล..."></textarea>
         <button type="button" id="btnCopyExportText" class="ts-btn btn-gold" style="justify-content: center;">
-          <span>📋 คัดลอกข้อความสรุปบิลด์</span>
+          <span>📋 คัดลอกข้อความสรุปสกิล</span>
         </button>
       </section>
 
       <!-- Section 4: 5 LocalStorage Slots -->
       <section class="drawer-section">
-        <h3 class="drawer-section-title">💾 บันทึกบิลด์ (5 ช่องเซฟ)</h3>
+        <h3 class="drawer-section-title">💾 บันทึกสกิล (5 ช่องเซฟ)</h3>
         <div class="slots-container" id="slotsContainer">
           <!-- Slots 1 to 5 populated dynamically -->
         </div>
