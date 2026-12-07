@@ -5,9 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TS Online Classic - Warrior Database & Comparison</title>
-<link rel="icon" href="data:,">
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/ts_shared_shell.css">
 <style>
   :root {
     --bg-page: #f8fafc;
@@ -20,7 +18,114 @@
     --primary-light: #eff6ff;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Sarabun', -apple-system, sans-serif; }
+  body { background: var(--bg-page); color: var(--text-primary); padding: 0 20px 60px; line-height: 1.4; }
+  
+  .sticky-top-container {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--bg-page);
+    padding: 14px 20px 10px;
+    margin: 0 -20px 16px -20px;
+    border-bottom: 1px solid #cbd5e1;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  
+  header {
+    max-width: 1440px;
+    margin: 0 auto 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .title-group h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e3a8a;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .badge-live {
+    font-size: 11px;
+    background: #10b981;
+    color: #ffffff;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
   .subtitle { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+
+  /* Navigation Tabs */
+  .view-tabs {
+    max-width: 1440px;
+    margin: 0 auto 16px;
+    display: flex;
+    gap: 10px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 10px;
+    align-items: center;
+  }
+  .tab-btn {
+    background: transparent;
+    border: none;
+    padding: 8px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { background: #f1f5f9; color: #1e293b; }
+  .tab-btn.active {
+    background: #eff6ff;
+    color: #2563eb;
+    font-weight: 700;
+  }
+  .nav-count-badge {
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 12px;
+    font-weight: 700;
+  }
+  .tab-btn:not(.active) .nav-count-badge {
+    background: #94a3b8;
+  }
+
+  .header-info-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+    text-align: right;
+  }
+  .header-date {
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+    background: #f1f5f9;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid #cbd5e1;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .header-disclaimer {
+    font-size: 11px;
+    color: #64748b;
+    line-height: 1.4;
+    max-width: 480px;
+  }
   
   .controls {
     max-width: 1440px;
@@ -395,6 +500,45 @@
     transition: 0.15s;
   }
   .btn-clear-all:hover { background: #fca5a5; }
+  .compare-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .btn-share-compare {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .btn-share-compare:hover { background: #dbeafe; border-color: #93c5fd; }
+  .compare-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 16px);
+    background: #0f172a;
+    color: #ffffff;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 2000;
+    white-space: nowrap;
+  }
+  .compare-toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
 
   .compare-table-wrapper {
     overflow-x: auto;
@@ -784,6 +928,50 @@
 
   /* Mobile Responsive Layout (keeps PC Full HD 100% untouched) */
   @media (max-width: 768px) {
+    body {
+      padding: 0 10px 40px;
+    }
+    .sticky-top-container {
+      padding: 8px 10px 8px;
+      margin: 0 -10px 10px -10px;
+    }
+    header {
+      margin-bottom: 6px;
+      gap: 4px;
+    }
+    .title-group h1 {
+      font-size: 16px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .badge-live {
+      font-size: 10px;
+      padding: 2px 6px;
+    }
+    .header-info-box {
+      align-items: flex-start;
+      text-align: left;
+    }
+    .header-date {
+      font-size: 10.5px;
+      padding: 1px 6px;
+    }
+    .header-disclaimer {
+      display: none;
+    }
+    .view-tabs {
+      margin-bottom: 6px;
+      padding-bottom: 5px;
+      gap: 6px;
+    }
+    .tab-btn {
+      flex: 1;
+      justify-content: center;
+      padding: 5px 6px;
+      font-size: 11.5px;
+      gap: 4px;
+      white-space: nowrap;
+    }
     .controls {
       margin-bottom: 6px;
       gap: 8px;
@@ -931,6 +1119,22 @@
     .compare-title {
       font-size: 13px;
     }
+    .compare-actions {
+      width: 100%;
+      gap: 4px;
+    }
+    .compare-actions .btn-back,
+    .compare-actions .btn-share-compare,
+    .compare-actions .btn-clear-all {
+      flex: 1;
+      padding: 4px 6px;
+      font-size: 11px;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .hide-mobile {
+      display: none;
+    }
     .compare-table-wrapper {
       max-height: calc(100vh - 105px);
       -webkit-overflow-scrolling: touch;
@@ -993,9 +1197,9 @@
 <body>
 
 <div class="sticky-top-container">
-  <header class="site-header">
+  <header>
     <div class="title-group">
-      <h1>TS Online Classic</h1>
+      <h1>TS Online Classic <span class="badge-live">WARLORDS DATABASE</span></h1>
     </div>
     <div class="header-info-box">
       <div class="header-date">📅 ข้อมูลไฟล์เกมล่าสุด: 1 ธ.ค. 2026</div>
@@ -1003,17 +1207,14 @@
     </div>
   </header>
 
-  <nav class="view-tabs" aria-label="เมนูหลัก">
+  <div class="view-tabs">
     <button id="tab-gallery" class="tab-btn active" onclick="switchView('gallery')">
-      ⚔️ คลังขุนพล
+      ⚔️ คลังขุนพลทั้งหมด (<span id="total-warriors-count">1,083</span>)
     </button>
     <button id="tab-compare" class="tab-btn" onclick="switchView('compare')">
-      ⚖️ เปรียบเทียบขุนพล
+      ⚖️ รายการเปรียบเทียบขุนพล <span id="compare-count-badge" class="nav-count-badge">0</span>
     </button>
-    <a href="skill_calculator.html" class="tab-btn">
-      🎯 คำนวณสกิล
-    </a>
-  </nav>
+  </div>
 
   <!-- Gallery Controls & List -->
   <div id="controls-section" class="controls">
@@ -1089,6 +1290,9 @@
   </div>
 </div>
 
+<!-- Toast Notification -->
+<div id="compare-toast" class="compare-toast" role="status" aria-live="polite"></div>
+
 
 
 <script>
@@ -1143,6 +1347,9 @@ function clearCompareList() {
   if (confirm('ต้องการล้างรายชื่อขุนพลที่เลือกเปรียบเทียบทั้งหมดใช่หรือไม่?')) {
     compareList = [];
     saveCompareList();
+    if (window.location.hash.includes('compare=')) {
+      try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+    }
     render();
     if (currentView === 'compare') {
       renderCompareView();
@@ -1317,6 +1524,91 @@ function getTargetNum(t) {
   return m ? m[0] : '';
 }
 
+function getCompareIdsFromUrl() {
+  let raw = '';
+  const hash = window.location.hash || '';
+  const hashMatch = hash.match(/(?:^|[#&])compare=([0-9,]+)/);
+  if (hashMatch) {
+    raw = hashMatch[1];
+  } else {
+    const params = new URLSearchParams(window.location.search || '');
+    raw = params.get('compare') || '';
+  }
+  if (!raw) return [];
+  const validSet = new Set(allWarriors.map(w => w.id));
+  const seen = new Set();
+  const ids = [];
+  raw.split(',').forEach(part => {
+    const id = parseInt(part.trim(), 10);
+    if (!Number.isNaN(id) && validSet.has(id) && !seen.has(id)) {
+      seen.add(id);
+      ids.push(id);
+    }
+  });
+  return ids;
+}
+
+function applySharedCompareFromUrl() {
+  const sharedIds = getCompareIdsFromUrl();
+  if (sharedIds.length === 0) return false;
+  compareList = sharedIds;
+  saveCompareList();
+  switchView('compare');
+  return true;
+}
+
+function getCompareShareUrl() {
+  const baseUrl = window.location.href.split('#')[0].split('?')[0];
+  if (compareList.length === 0) return baseUrl;
+  return `${baseUrl}#compare=${compareList.join(',')}`;
+}
+
+let compareToastTimer = null;
+function showCompareToast(msg) {
+  const el = document.getElementById('compare-toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  if (compareToastTimer) clearTimeout(compareToastTimer);
+  compareToastTimer = setTimeout(() => {
+    el.classList.remove('show');
+  }, 2500);
+}
+
+function copyTextToClipboard(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).catch(() => fallbackCopyText(text));
+  }
+  fallbackCopyText(text);
+  return Promise.resolve();
+}
+
+function fallbackCopyText(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+function shareCompareUrl() {
+  if (compareList.length === 0) {
+    showCompareToast('ยังไม่มีขุนพลในรายการเปรียบเทียบ');
+    return;
+  }
+  const url = getCompareShareUrl();
+  try {
+    window.history.replaceState(null, '', `#compare=${compareList.join(',')}`);
+  } catch (e) {}
+  copyTextToClipboard(url).then(() => {
+    showCompareToast(`คัดลอกลิงก์เปรียบเทียบ ${compareList.length} ขุนพลแล้ว พร้อมแชร์!`);
+  });
+}
+
 async function init() {
   try {
     const res = await fetch('data/warriors.json');
@@ -1338,7 +1630,10 @@ async function init() {
   const totalCountEl = document.getElementById('total-warriors-count');
   if (totalCountEl) totalCountEl.innerText = allWarriors.length.toLocaleString();
   updateCompareBadges();
-  render();
+  if (!applySharedCompareFromUrl()) {
+    render();
+  }
+  window.addEventListener('hashchange', applySharedCompareFromUrl);
 }
 
 function toggleMobileFilters() {
@@ -1597,9 +1892,10 @@ function renderCompareView() {
           <span>⚖️ ตารางเปรียบเทียบขุนพล</span>
           <span class="compare-count-tag">${compareWarriors.length} ขุนพล</span>
         </div>
-        <div style="display:flex; gap:10px;">
-          <button onclick="switchView('gallery')" class="btn-back">← กลับไปหน้ารวมขุนพล</button>
-          <button onclick="clearCompareList()" class="btn-clear-all">🗑️ ล้างรายการทั้งหมด</button>
+        <div class="compare-actions">
+          <button onclick="switchView('gallery')" class="btn-back">← <span class="hide-mobile">กลับไป</span>หน้ารวม<span class="hide-mobile">ขุนพล</span></button>
+          <button onclick="shareCompareUrl()" class="btn-share-compare">🔗 แชร์ลิงก์</button>
+          <button onclick="clearCompareList()" class="btn-clear-all">🗑️ ล้าง<span class="hide-mobile">รายการ</span>ทั้งหมด</button>
         </div>
       </div>
 
@@ -1730,9 +2026,6 @@ function renderCompareView() {
 }
 
 init();
-if (window.location.hash === '#compare') {
-  switchView('compare');
-}
 </script>
 </body>
 </html>
