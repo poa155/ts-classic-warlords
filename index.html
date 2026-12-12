@@ -66,6 +66,62 @@
   }
   .filter-btn:hover { background: #f1f5f9; }
   .filter-btn.active { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+  .stat-filter-toggle.has-value {
+    background: #eff6ff;
+    border-color: #2563eb;
+    color: #1d4ed8;
+  }
+  .stat-filter-panel {
+    display: none;
+    width: 100%;
+    padding: 8px 12px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .stat-filter-panel.open {
+    display: flex;
+  }
+  .stat-filter-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #334155;
+  }
+  .stat-filter-item input {
+    width: 68px;
+    padding: 5px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 12.5px;
+    color: #0f172a;
+    background: #f8fafc;
+    text-align: center;
+  }
+  .stat-filter-item input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: #ffffff;
+    box-shadow: 0 0 0 2px rgba(37,99,235,0.15);
+  }
+  .btn-clear-stats {
+    margin-left: auto;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid #fecaca;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-clear-stats:hover { background: #fca5a5; }
   
   .stats-bar {
     max-width: 1440px;
@@ -879,6 +935,44 @@
       padding: 5px 9px;
       font-size: 12px;
     }
+    .filters-collapsible .stat-filter-toggle {
+      width: 100%;
+      padding: 7px 8px;
+      font-size: 12.5px;
+      text-align: left;
+    }
+    .stat-filter-panel {
+      grid-column: 1 / -1;
+      padding: 8px;
+      gap: 6px;
+    }
+    .stat-filter-panel.open {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .stat-filter-item {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 3px;
+      font-size: 11px;
+    }
+    .stat-filter-item input {
+      width: 100%;
+      padding: 5px 4px;
+      font-size: 12.5px;
+    }
+    .stat-order-int { order: 1; }
+    .stat-order-hp  { order: 2; }
+    .stat-order-sp  { order: 3; }
+    .stat-order-atk { order: 4; }
+    .stat-order-def { order: 5; }
+    .stat-order-agi { order: 6; }
+    .btn-clear-stats {
+      order: 7;
+      grid-column: 1 / -1;
+      margin-left: 0;
+      padding: 5px 8px;
+    }
     .stats-bar {
       margin-bottom: 0;
       font-size: 12px;
@@ -1104,6 +1198,8 @@
       <option value="sp">เรียงตาม: SP</option>
       <option value="agi">เรียงตาม: ว่องไว</option>
     </select>
+
+    <button id="stat-filter-toggle" class="filter-btn stat-filter-toggle" onclick="toggleStatFilter()">📊 สเตตัส</button>
     
     <div class="elem-filters">
       <button class="filter-btn active" onclick="filterElem('ALL')">ทุกธาตุ</button>
@@ -1114,6 +1210,16 @@
       <button class="filter-btn" onclick="filterElem('แสง')" style="border-left:4px solid #eab308;">แสง</button>
       <button class="filter-btn" onclick="filterElem('มืด')" style="border-left:4px solid #9333ea;">มืด</button>
       <button class="filter-btn" onclick="filterElem('ไร้ธาตุ')" style="border-left:4px solid #94a3b8;">ไร้ธาตุ</button>
+    </div>
+
+    <div id="stat-filter-panel" class="stat-filter-panel">
+      <label class="stat-filter-item stat-order-int"><span>ปัญญา ≥</span><input type="number" id="min-int" min="0" inputmode="numeric" placeholder="0" oninput="onStatFilterChange()"></label>
+      <label class="stat-filter-item stat-order-atk"><span>โจมตี ≥</span><input type="number" id="min-atk" min="0" inputmode="numeric" placeholder="0" oninput="onStatFilterChange()"></label>
+      <label class="stat-filter-item stat-order-def"><span>ป้องกัน ≥</span><input type="number" id="min-def" min="0" inputmode="numeric" placeholder="0" oninput="onStatFilterChange()"></label>
+      <label class="stat-filter-item stat-order-hp"><span>HP ≥</span><input type="number" id="min-hp" min="0" inputmode="numeric" placeholder="0" oninput="onStatFilterChange()"></label>
+      <label class="stat-filter-item stat-order-sp"><span>SP ≥</span><input type="number" id="min-sp" min="0" inputmode="numeric" placeholder="0" oninput="onStatFilterChange()"></label>
+      <label class="stat-filter-item stat-order-agi"><span>ว่องไว ≥</span><input type="number" id="min-agi" min="0" inputmode="numeric" placeholder="0" oninput="onStatFilterChange()"></label>
+      <button type="button" class="btn-clear-stats" onclick="clearStatFilters()">ล้างค่าสเตตัส</button>
     </div>
     </div>
   </div>
@@ -1543,11 +1649,60 @@ function loadMore() {
   render();
 }
 
+function toggleStatFilter() {
+  const panel = document.getElementById('stat-filter-panel');
+  const btn = document.getElementById('stat-filter-toggle');
+  if (!panel || !btn) return;
+  const isOpen = panel.classList.toggle('open');
+  btn.classList.toggle('active', isOpen);
+}
+
+function getMinStatValues() {
+  const readMin = id => {
+    const el = document.getElementById(id);
+    if (!el || el.value.trim() === '') return null;
+    const v = parseInt(el.value, 10);
+    return (!Number.isNaN(v) && v > 0) ? v : null;
+  };
+  return {
+    int: readMin('min-int'),
+    atk: readMin('min-atk'),
+    def: readMin('min-def'),
+    hp:  readMin('min-hp'),
+    sp:  readMin('min-sp'),
+    agi: readMin('min-agi')
+  };
+}
+
+function updateStatFilterBadge() {
+  const btn = document.getElementById('stat-filter-toggle');
+  if (!btn) return;
+  const mins = getMinStatValues();
+  const activeCount = Object.values(mins).filter(v => v !== null).length;
+  btn.classList.toggle('has-value', activeCount > 0);
+  btn.textContent = activeCount > 0 ? `📊 สเตตัส (${activeCount})` : '📊 สเตตัส';
+}
+
+function onStatFilterChange() {
+  updateStatFilterBadge();
+  displayLimit = 60;
+  render();
+}
+
+function clearStatFilters() {
+  ['min-int', 'min-atk', 'min-def', 'min-hp', 'min-sp', 'min-agi'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  onStatFilterChange();
+}
+
 function render() {
   const query = document.getElementById('search').value.trim().toLowerCase();
   const faction = document.getElementById('faction-select').value;
   const reborn = document.getElementById('reborn-select').value;
   const sortBy = document.getElementById('sort-select').value;
+  const minStats = getMinStatValues();
   const grid = document.getElementById('warrior-grid');
   const loadMoreBtn = document.getElementById('load-more');
   
@@ -1563,7 +1718,14 @@ function render() {
     const matchElem = currentElem === 'ALL' || w.element.includes(currentElem);
     const matchFaction = faction === 'ALL' || w.faction === faction;
     const matchReborn = reborn === 'ALL' || formatStage(w.reborn_type) === reborn;
-    return matchQuery && matchElem && matchFaction && matchReborn;
+    const matchStats =
+      (minStats.int === null || w.int >= minStats.int) &&
+      (minStats.atk === null || w.atk >= minStats.atk) &&
+      (minStats.def === null || w.def >= minStats.def) &&
+      (minStats.hp  === null || w.hp  >= minStats.hp)  &&
+      (minStats.sp  === null || w.sp  >= minStats.sp)  &&
+      (minStats.agi === null || w.agi >= minStats.agi);
+    return matchQuery && matchElem && matchFaction && matchReborn && matchStats;
   });
   
   filtered.sort((a, b) => {
