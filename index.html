@@ -1257,7 +1257,7 @@
 <script>
 let allWarriors = [];
 let SKILLS_BY_ID = {};
-let currentElem = 'ALL';
+let selectedElems = new Set();
 let displayLimit = 60;
 let currentView = 'gallery'; // 'gallery' | 'compare'
 
@@ -1631,9 +1631,22 @@ function closeSkillModal() {
 }
 
 function filterElem(elem) {
-  currentElem = elem;
+  if (elem === 'ALL') {
+    selectedElems.clear();
+  } else {
+    if (selectedElems.has(elem)) {
+      selectedElems.delete(elem);
+    } else {
+      selectedElems.add(elem);
+    }
+  }
   document.querySelectorAll('.elem-filters .filter-btn').forEach(b => {
-    b.classList.toggle('active', b.innerText.includes(elem) || (elem === 'ALL' && b.innerText === 'ทุกธาตุ'));
+    const label = b.innerText.trim();
+    if (label === 'ทุกธาตุ') {
+      b.classList.toggle('active', selectedElems.size === 0);
+    } else {
+      b.classList.toggle('active', selectedElems.has(label));
+    }
   });
   displayLimit = 60;
   render();
@@ -1715,7 +1728,7 @@ function render() {
       const matchSkill = (w.skills || []).some(s => s && s.name && s.name.toLowerCase().includes(query));
       matchQuery = matchName || matchId || matchSkill;
     }
-    const matchElem = currentElem === 'ALL' || w.element.includes(currentElem);
+    const matchElem = selectedElems.size === 0 || Array.from(selectedElems).some(el => w.element.includes(el));
     const matchFaction = faction === 'ALL' || w.faction === faction;
     const matchReborn = reborn === 'ALL' || formatStage(w.reborn_type) === reborn;
     const matchStats =
