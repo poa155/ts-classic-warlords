@@ -929,11 +929,17 @@
     }
     .filters-collapsible .elem-filters {
       grid-column: 1 / -1;
-      gap: 5px;
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 3px;
     }
-    .filters-collapsible .filter-btn {
-      padding: 5px 9px;
-      font-size: 12px;
+    .filters-collapsible .elem-filters .filter-btn {
+      flex: 1 1 auto;
+      padding: 5px 4px;
+      font-size: 11px;
+      white-space: nowrap;
+      text-align: center;
+      min-width: 0;
     }
     .filters-collapsible .stat-filter-toggle {
       width: 100%;
